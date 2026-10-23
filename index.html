@@ -616,10 +616,11 @@
         <span data-vi="Công cụ">Tools</span>
       </span>
       <h2 data-vi="Công cụ kỹ thuật tôi tự viết">Engineering tools I built</h2>
-      <p data-vi="Hai công cụ tính toán đường ống chạy thẳng trong trình duyệt — mở ngay tại đây, không cần cài gì. Cả hai đều có nút tự kiểm chứng so kết quả với nghiệm giải tích.">
-        Two piping calculation tools that run entirely in the browser — open them right here,
-        nothing to install. Both ship a self-verification that checks the solver against
-        closed-form solutions.
+      <p data-vi="Các công cụ tính toán chạy thẳng trong trình duyệt — mở ngay tại đây, không cần cài gì. Hai công cụ đường ống có nút tự kiểm chứng so với nghiệm giải tích; công cụ bình &amp; bồn chạy bộ verification của engine và chuyển kết quả cho Claude Code làm tiếp.">
+        Calculation tools that run entirely in the browser — open them right here, nothing to
+        install. The two piping tools ship a self-verification against closed-form solutions;
+        the vessel &amp; tank tool runs its engine's verification suite and hands the results to
+        Claude Code for the next steps.
       </p>
     </div>
 
@@ -679,11 +680,38 @@
         </div>
       </article>
 
+      <article class="card toolcard rv">
+        <div class="tool-top">
+          <svg class="tool-ico" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="9" y="5" width="14" height="20" rx="7" stroke="currentColor" stroke-width="2"/>
+            <path d="M11 25l-2 4M21 25l2 4M16 5V2" stroke="#4fb3d9" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h3 data-vi="Thiết kế bình &amp; bồn">Vessel &amp; tank design</h3>
+            <div class="tool-sub">ASME VIII-1 · API 650</div>
+          </div>
+        </div>
+        <ul>
+          <li data-vi="Phiếu yêu cầu thiết kế → kiểm tra dữ liệu → tính vỏ, đáy, ống nối, MAWP, thử áp → verification → cổng xét duyệt">Design request form → input validation → shell, heads, nozzles, MAWP, test pressure → verification → release gate</li>
+          <li data-vi="Chạy đúng engine Python pv_design của skill tank-vessel-design trong trình duyệt (Pyodide), không viết lại bằng JavaScript">Runs the tank-vessel-design skill's own Python engine (pv_design) in the browser with Pyodide — nothing rewritten in JavaScript</li>
+          <li data-vi="Xuất calculation PDF và gói .zip để Claude Code kiểm lại rồi làm tiếp mô hình FreeCAD, bản vẽ 2D, BOM">Exports the calculation PDF and a .zip handoff that Claude Code re-checks, then continues with the FreeCAD model, 2D drawings and BOM</li>
+        </ul>
+        <div class="chips">
+          <span class="chip hot">ASME VIII-1</span><span class="chip">API 650</span>
+          <span class="chip">Python · Pyodide</span><span class="chip">Claude Code handoff</span>
+        </div>
+        <div class="tool-act">
+          <a class="btn primary" href="tools/tank-vessel-design.html" data-vi="Mở công cụ">Open tool</a>
+          <a class="btn" href="https://brian261101.github.io/tank-vessel-design-web/" target="_blank" rel="noopener" data-vi="Toàn màn hình">Full screen</a>
+          <a class="btn" href="https://github.com/brian261101/tank-vessel-design-web" target="_blank" rel="noopener" data-vi="Mã nguồn">Source</a>
+        </div>
+      </article>
+
     </div>
 
-    <p class="tool-note rv" data-vi="Cả hai là công cụ sàng lọc và định cỡ sơ bộ — không thay thế việc kiểm tra của kỹ sư có thẩm quyền.">
-      Both are screening and preliminary-sizing tools — they do not replace review by a
-      qualified engineer.
+    <p class="tool-note rv" data-vi="Tất cả là công cụ sàng lọc và tính toán sơ bộ — không dùng để chế tạo và không thay thế việc kiểm tra, ký duyệt của kỹ sư có thẩm quyền.">
+      All are screening and preliminary calculation tools — not for fabrication, and they do
+      not replace review and sign-off by a qualified engineer.
     </p>
   </div>
 </section>
