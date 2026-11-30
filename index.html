@@ -616,9 +616,9 @@
         <span data-vi="Công cụ">Tools</span>
       </span>
       <h2 data-vi="Công cụ kỹ thuật tôi tự viết">Engineering tools I built</h2>
-      <p data-vi="Công cụ tính toán chạy thẳng trong trình duyệt — mở ngay tại đây, không cần cài gì. Có nút tự kiểm chứng so với nghiệm giải tích.">
-        A calculation tool that runs entirely in the browser — open it right here, nothing to
-        install. It ships a self-verification against closed-form solutions.
+      <p data-vi="Các công cụ tính toán chạy thẳng trong trình duyệt — mở ngay tại đây, không cần cài gì. Có nút tự kiểm chứng so với nghiệm giải tích.">
+        Calculation tools that run entirely in the browser — open them right here, nothing to
+        install. They ship a self-verification against closed-form solutions.
       </p>
     </div>
 
@@ -651,10 +651,36 @@
         </div>
       </article>
 
+      <article class="card toolcard rv">
+        <div class="tool-top">
+          <svg class="tool-ico" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M4 11Q16 21 28 11" stroke="#4fb3d9" stroke-width="2.4"/>
+            <path d="M4 14l-3 7h6zM28 14l-3 7h6z" fill="currentColor"/>
+          </svg>
+          <div>
+            <h3 data-vi="Nhịp gối đỡ ống">Pipe support span</h3>
+            <div class="tool-sub" data-vi="Ứng suất uốn · độ võng · ASME B31.3">Bending stress · deflection · ASME B31.3</div>
+          </div>
+        </div>
+        <ul>
+          <li data-vi="Nhịp gối cho phép theo ứng suất uốn và độ võng cho cả dải NPS: khớp, liên tục hoặc ngàm">Allowable span from bending stress and deflection across the NPS range: pinned, continuous or fixed ends</li>
+          <li data-vi="Tự tính trọng lượng ống, lưu chất, bảo ôn; kiểm tra ứng suất dọc bền vững S_L ≤ Sh·W">Works out pipe, fluid and insulation weight, and checks sustained longitudinal stress S<sub>L</sub> ≤ S<sub>h</sub>·W</li>
+          <li data-vi="Chọn nhịp hoặc kiểm tra nhịp có sẵn; phân tích thông số ảnh hưởng; xuất PDF, Excel">Picks a span or checks a given one, ranks the governing parameters, exports PDF and Excel</li>
+        </ul>
+        <div class="chips">
+          <span class="chip hot">ASME B31.3</span><span class="chip">B36.10M</span>
+          <span class="chip">JavaScript</span><span class="chip">no dependencies</span>
+        </div>
+        <div class="tool-act">
+          <a class="btn primary" href="tools/pipe-span/" data-vi="Mở công cụ">Open tool</a>
+          <a class="btn" href="https://github.com/brian261101/brian261101.github.io/tree/main/tools/pipe-span" target="_blank" rel="noopener" data-vi="Mã nguồn">Source</a>
+        </div>
+      </article>
+
     </div>
 
-    <p class="tool-note rv" data-vi="Đây là công cụ sàng lọc và tính toán sơ bộ — không dùng để chế tạo và không thay thế việc kiểm tra, ký duyệt của kỹ sư có thẩm quyền.">
-      This is a screening and preliminary calculation tool — not for fabrication, and it does
+    <p class="tool-note rv" data-vi="Đây là các công cụ sàng lọc và tính toán sơ bộ — không dùng để chế tạo và không thay thế việc kiểm tra, ký duyệt của kỹ sư có thẩm quyền.">
+      These are screening and preliminary calculation tools — not for fabrication, and they do
       not replace review and sign-off by a qualified engineer.
     </p>
   </div>

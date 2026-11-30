@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tính nhịp gối đỡ ống — ứng suất và độ võng</title>
+<meta name="description" content="Công cụ web tính nhịp gối đỡ ống cho phép theo ứng suất uốn và độ võng, kiểm tra ứng suất dọc bền vững ASME B31.3. Chạy hoàn toàn trong trình duyệt.">
+<meta name="theme-color" content="#0a0f1c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tính nhịp gối đỡ ống — ứng suất và độ võng">
+<meta property="og:description" content="Tính nhịp gối đỡ ống cho phép theo ứng suất uốn và độ võng, chạy trực tiếp trong trình duyệt.">
+<meta property="og:image" content="https://brian261101.github.io/assets/img/og-card.jpg">
+<link rel="canonical" href="https://brian261101.github.io/tools/pipe-span/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0f1c'/%3E%3Cpath d='M4 13Q16 22 28 13' fill='none' stroke='%234fb3d9' stroke-width='2.4'/%3E%3Cpath d='M4 15l-2.5 6h5zM28 15l-2.5 6h5z' fill='%23f5a524'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=1">
+</head>
+<body>
+
+<header>
+  <a class="home" href="../../index.html#tools" title="Về trang chính" aria-label="Về trang chính">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+  </a>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M4 11Q16 21 28 11" fill="none" stroke="#4fb3d9" stroke-width="2.4"/>
+      <path d="M4 14l-3 7h6zM28 14l-3 7h6z" fill="currentColor"/>
+    </svg>
+    <div>Nhịp gối đỡ ống<small>ứng suất uốn · độ võng · ASME B31.3 §302.3.5</small></div>
+  </div>
+  <div class="spacer"></div>
+  <button id="btn-example" class="ghost">Nạp ví dụ bài gốc</button>
+  <button id="btn-verify" class="ghost">Tự kiểm chứng</button>
+  <button id="btn-xlsx" class="ghost">Xuất Excel</button>
+  <button id="btn-pdf" class="ghost">Xuất PDF</button>
+  <button id="btn-report" class="ghost">Tải báo cáo</button>
+  <button id="btn-run" class="primary">TÍNH</button>
+</header>
+
+<div class="wrap one">
+  <div class="tabs" id="tabs">
+    <button data-p="p1" class="on">1· Số liệu &amp; công thức</button>
+    <button data-p="p2">2· Kết quả</button>
+    <button data-p="p3">3· Thông số ảnh hưởng</button>
+    <button data-p="p4">4· Báo cáo</button>
+  </div>
+
+  <!-- ---- 1 ---- -->
+  <section class="pane on" id="p1">
+    <div class="card">
+      <h3>Bước 1 — Điều kiện gối và giới hạn</h3>
+      <div class="grid">
+        <div class="wide"><label class="f" for="end">Điều kiện gối</label><select id="end"></select></div>
+        <div class="wide"><label class="f" for="crit">Tiêu chí giới hạn</label><select id="crit"></select></div>
+        <div id="wrap-Sall"><label class="f" for="Sall">S_all — ứng suất do trọng lượng [MPa]</label><input id="Sall" value="34.5" inputmode="decimal"></div>
+        <div id="wrap-Dmax"><label class="f" for="Dmax">δ_max — độ võng cho phép [mm]</label><input id="Dmax" value="6.35" inputmode="decimal"></div>
+        <div><label class="f" for="fmin">f₁ tối thiểu [Hz] (0 = không xét)</label><input id="fmin" value="0" inputmode="decimal"></div>
+      </div>
+      <p class="note" id="critnote"></p>
+      <div class="two">
+        <div id="beam"></div>
+        <div class="eqbox" id="eqbox"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Bước 2 — Vật liệu, nhiệt độ, áp suất</h3>
+      <div class="grid">
+        <div><label class="f" for="mat">Vật liệu</label><select id="mat"></select></div>
+        <div><label class="f" for="T">T — nhiệt độ thiết kế [°C]</label><input id="T" value="50" inputmode="decimal"></div>
+        <div><label class="f" for="emode">Cách lấy E</label><select id="emode"><option value="auto">Nội suy theo nhiệt độ</option><option value="user">Tự nhập E</option></select></div>
+        <div><label class="f" for="E">E — mô đun đàn hồi [MPa]</label><input id="E" inputmode="decimal"></div>
+        <div><label class="f" for="Sh">Sh — ứng suất cho phép [MPa]</label><input id="Sh" inputmode="decimal"></div>
+        <div><label class="f" for="Ssrc">Nguồn của Sh</label><input id="Ssrc" placeholder="ví dụ: ASME B31.3 Bảng A-1, … °C"></div>
+        <div><label class="f" for="W">W — hệ số giảm bền mối hàn</label><input id="W" value="1.0" inputmode="decimal"></div>
+        <div><label class="f" for="P">P — áp suất thiết kế [MPa]</label><input id="P" value="1.0" inputmode="decimal"></div>
+        <div><label class="f" for="rhoP">Khối lượng riêng ống [kg/m³]</label><input id="rhoP" value="7850" inputmode="decimal"></div>
+      </div>
+      <p class="note" id="enote"></p>
+      <p class="note">Sh lấy ở nhiệt độ kim loại lớn nhất, theo bản B31.3 dự án áp dụng. Công cụ nhớ Sh riêng cho từng vật liệu.</p>
+    </div>
+
+    <div class="card">
+      <h3>Bước 3 — Tải phân bố</h3>
+      <div class="grid">
+        <div><label class="f" for="fluid">Lưu chất</label><select id="fluid"></select></div>
+        <div><label class="f" for="rhoF">Khối lượng riêng lưu chất [kg/m³]</label><input id="rhoF" value="1000" inputmode="decimal"></div>
+        <div><label class="f" for="ins">Bảo ôn</label><select id="ins"></select></div>
+        <div id="wrap-ti"><label class="f" for="ti">Chiều dày bảo ôn [mm]</label><input id="ti" value="50" inputmode="decimal"></div>
+        <div id="wrap-rhoI"><label class="f" for="rhoI">Khối lượng riêng bảo ôn [kg/m³]</label><input id="rhoI" value="120" inputmode="decimal"></div>
+        <div id="wrap-mI"><label class="f" for="mI">Bảo ôn [kg/m]</label><input id="mI" value="0" inputmode="decimal"></div>
+        <div><label class="f" for="mX">Tải thêm (heat tracing, tuyết…) [kg/m]</label><input id="mX" value="0" inputmode="decimal"></div>
+      </div>
+      <p class="note"><label class="chk"><input type="checkbox" id="test"> Kể nước thử thuỷ lực (1000 kg/m³) nếu nặng hơn lưu chất</label></p>
+      <p class="note">Trọng lượng ống và lưu chất tính theo kích thước từng cỡ NPS. Trường hợp thử dùng chung E, Sh của nhiệt độ thiết kế — thiên về an toàn.</p>
+    </div>
+
+    <div class="card">
+      <h3>Bước 4 — Ống</h3>
+      <div class="grid">
+        <div><label class="f" for="npsFrom">Từ NPS</label><select id="npsFrom"></select></div>
+        <div><label class="f" for="npsTo">Đến NPS</label><select id="npsTo"></select></div>
+        <div><label class="f" for="sched">Schedule</label><select id="sched"></select></div>
+        <div id="wrap-tc"><label class="f" for="tc">Chiều dày t [mm]</label><input id="tc" value="6" inputmode="decimal"></div>
+        <div><label class="f" for="c">Dư ăn mòn phía trong [mm]</label><input id="c" value="0" inputmode="decimal"></div>
+      </div>
+      <p class="note">I, Z và ứng suất áp suất tính với tiết diện đã ăn mòn (t − c); trọng lượng tính với ống mới.</p>
+    </div>
+
+    <div class="card">
+      <h3>Bước 5 — Chọn hoặc kiểm tra nhịp</h3>
+      <div class="grid">
+        <div><label class="f" for="step">Làm tròn xuống theo bước [m]</label><input id="step" value="0.1" inputmode="decimal"></div>
+        <div><label class="f" for="cap">Nhịp tối đa của dự án [m] (0 = không)</label><input id="cap" value="0" inputmode="decimal"></div>
+        <div><label class="f" for="Lchk">Nhịp cần kiểm tra [m] (0 = để công cụ chọn)</label><input id="Lchk" value="0" inputmode="decimal"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Thay số vào công thức</h3>
+      <div class="grid">
+        <div><label class="f" for="npsLive">NPS</label><select id="npsLive"></select></div>
+      </div>
+      <div class="eqbox" id="live"></div>
+    </div>
+
+    <div class="card">
+      <h3>Khung tên hồ sơ (PDF / Excel)</h3>
+      <div class="grid">
+        <div><label class="f" for="m-project">Công trình</label><input id="m-project" value=""></div>
+        <div><label class="f" for="m-item">Hạng mục</label><input id="m-item" value="Đường ống công nghệ"></div>
+        <div><label class="f" for="m-docno">Số tài liệu</label><input id="m-docno" value="CAL-002"></div>
+        <div><label class="f" for="m-rev">Rev</label><input id="m-rev" value="0"></div>
+        <div><label class="f" for="m-date">Ngày</label><input id="m-date" value=""></div>
+        <div><label class="f" for="m-by">Người lập</label><input id="m-by" value=""></div>
+        <div><label class="f" for="m-checked">Kiểm tra</label><input id="m-checked" value=""></div>
+        <div><label class="f" for="m-approved">Phê duyệt</label><input id="m-approved" value=""></div>
+      </div>
+      <p class="note">Bản Excel chừa hai ô trống ở hai đầu khung tên để chèn logo (Insert &gt; Pictures).</p>
+    </div>
+  </section>
+
+  <!-- ---- 2 ---- -->
+  <section class="pane" id="p2">
+    <div class="card">
+      <div class="verdict" id="verdict">Chưa tính.</div>
+      <div class="sub" id="verdict-sub"></div>
+      <div class="kpi" id="kpi"></div>
+    </div>
+    <div class="card">
+      <h3>Nhịp gối theo kích cỡ</h3>
+      <div class="scrollx"><table class="rtbl" id="res"><thead><tr></tr></thead><tbody></tbody></table></div>
+      <p class="note">L chọn là nhịp nhỏ hơn giữa các giới hạn, làm tròn xuống (hoặc nhịp bạn đưa vào kiểm tra).
+        Võng, σ uốn, S_L, f₁ tính tại L chọn. Tải gối = w·L, chưa nhân hệ số phân bố cho gối giữa.
+        Cột B31.1 (Bảng 121.5) chỉ để so sánh.</p>
+    </div>
+    <div class="card">
+      <h3>Cảnh báo &amp; ghi chú</h3>
+      <div id="warns"></div>
+    </div>
+  </section>
+
+  <!-- ---- 3 ---- -->
+  <section class="pane" id="p3">
+    <div class="card">
+      <h3>Đặc trưng mặt cắt và tải phân bố</h3>
+      <div class="scrollx">
+        <table class="rtbl" id="parts">
+          <thead><tr><th>NPS</th><th>I [cm⁴]</th><th>Z [cm³]</th><th>Ống [kg/m]</th><th>Lưu chất [kg/m]</th>
+            <th>Bảo ôn [kg/m]</th><th>Thêm [kg/m]</th><th>Tổng [kg/m]</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Mỗi thông số đổi 10 % thì nhịp đổi bao nhiêu</h3>
+      <div class="grid"><div><label class="f" for="npsSens">NPS</label><select id="npsSens"></select></div></div>
+      <p class="note">Đổi từng thông số 10 % theo hướng bất lợi, các thông số khác giữ nguyên. Thông số
+        không thuộc giới hạn đang quyết định sẽ cho 0.</p>
+      <div class="scrollx">
+        <table class="rtbl" id="sens">
+          <thead><tr><th>Thông số</th><th>Trị số</th><th>Đổi</th><th>ΔL [m]</th><th>ΔL [%]</th><th class="barcol"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---- 4 ---- -->
+  <section class="pane" id="p4">
+    <div class="card">
+      <h3>Báo cáo tính toán</h3>
+      <pre class="report" id="report">Bấm TÍNH để tạo báo cáo.</pre>
+    </div>
+  </section>
+</div>
+
+<footer>
+  Công cụ <strong>định cỡ sơ bộ</strong>, công thức theo bài
+  <a href="https://www.piping-world.com/allowable-pipe-support-span-calculation" target="_blank" rel="noopener">Allowable
+  Pipe Support Span Calculation — piping-world.com</a>. Chỉ xét ống thẳng nằm ngang, tải phân bố đều —
+  chưa xét tải tập trung, co, đoạn công xôn, đoạn đứng, gió, động đất, giãn nở nhiệt và ứng suất cục bộ
+  tại gối. Đường ống cần dốc xả kiệt phải lấy độ võng nhỏ hơn. E, Sh, W phải đối chiếu bản tiêu chuẩn của
+  dự án. Hồ sơ phát hành phải được kỹ sư có thẩm quyền kiểm tra độc lập.
+  Toàn bộ tính toán chạy trong trình duyệt — không có dữ liệu nào được gửi đi.
+</footer>
+
+<div id="sheet"></div>
+
+<dialog id="dlg">
+  <div class="dlg-head"><span id="dlg-title">…</span><span class="spacer"></span>
+    <button class="tiny ghost" onclick="document.getElementById('dlg').close()">Đóng</button>
+  </div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js?v=1"></script>
+<script src="js/calc.js?v=1"></script>
+<script src="js/select.js?v=1"></script>
+<script src="js/verify.js?v=1"></script>
+<script src="js/report.js?v=1"></script>
+<script src="js/sheet.js?v=1"></script>
+<script src="js/xlsx.js?v=1"></script>
+<script src="js/excel.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
