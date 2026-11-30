@@ -1,0 +1,5 @@
+# Files kept in this repository but not published on the site.
+# Delete a line to put that page back online.
+exclude:
+  - tools/pipe-support.html
+  - tools/tank-vessel-design.html
