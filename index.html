@@ -616,9 +616,9 @@
         <span data-vi="Công cụ">Tools</span>
       </span>
       <h2 data-vi="Công cụ kỹ thuật tôi tự viết">Engineering tools I built</h2>
-      <p data-vi="Các công cụ tính toán chạy thẳng trong trình duyệt — mở ngay tại đây, không cần cài gì. Có nút tự kiểm chứng so với nghiệm giải tích.">
+      <p data-vi="Các công cụ tính toán chạy thẳng trong trình duyệt — mở ngay tại đây, không cần cài gì, có nút tự kiểm chứng so với nghiệm giải tích — và một phần mềm Windows để tải về.">
         Calculation tools that run entirely in the browser — open them right here, nothing to
-        install. They ship a self-verification against closed-form solutions.
+        install, with a self-verification against closed-form solutions — and a Windows app to download.
       </p>
     </div>
 
@@ -674,6 +674,33 @@
         <div class="tool-act">
           <a class="btn primary" href="tools/pipe-span/" data-vi="Mở công cụ">Open tool</a>
           <a class="btn" href="https://github.com/brian261101/brian261101.github.io/tree/main/tools/pipe-span" target="_blank" rel="noopener" data-vi="Mã nguồn">Source</a>
+        </div>
+      </article>
+
+      <article class="card toolcard rv">
+        <div class="tool-top">
+          <svg class="tool-ico" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="26" rx="1" stroke="currentColor" stroke-width="2"/>
+            <path d="M15 11h14M15 21h14" stroke="#4fb3d9" stroke-width="2"/>
+            <circle cx="12" cy="7" r="1.3" fill="currentColor"/><circle cx="12" cy="25" r="1.3" fill="currentColor"/>
+          </svg>
+          <div>
+            <h3>PipeVN</h3>
+            <div class="tool-sub" data-vi="Phần mềm Windows v0.5.2 · tra cứu &amp; tính sơ bộ đường ống">Windows app v0.5.2 · piping data lookup &amp; preliminary calcs</div>
+          </div>
+        </div>
+        <ul>
+          <li data-vi="Tra cứu ống thép (OD, chiều dày theo schedule), khoảng cách ống, nhịp gối đỡ, giãn nở nhiệt / U-loop, chiều dày theo ASME B31.3, đổi đơn vị — hình vẽ có kích thước, mm | inch">Steel pipe lookup (OD, wall by schedule), pipe spacing, support span, thermal expansion / U-loop, ASME B31.3 wall thickness, unit converter — dimensioned sketches, mm | inch</li>
+          <li data-vi="Nhập bảng riêng từ Excel/CSV, ghi nguồn cho từng bảng; máy có Pipedata-Pro bản quyền thì đọc thêm dữ liệu từ bản cài đó (chỉ đọc)">Import your own tables from Excel/CSV with a source on every table; on a PC with a licensed Pipedata-Pro it also reads that install (read-only)</li>
+          <li data-vi="Một tệp cài ≈ 26 MB, không cần Python hay quyền admin. Bộ cài chưa ký số: nếu SmartScreen chặn, bấm More info → Run anyway">One ≈ 26 MB installer, no Python or admin rights needed. It is unsigned: if SmartScreen stops it, click More info → Run anyway</li>
+        </ul>
+        <div class="chips">
+          <span class="chip hot">Windows</span><span class="chip">ASME B31.3</span>
+          <span class="chip">Python · Tk</span><span class="chip" data-vi="không kèm dữ liệu thương mại">no commercial data bundled</span>
+        </div>
+        <div class="tool-act">
+          <a class="btn primary" href="https://github.com/brian261101/brian261101.github.io/releases/download/pipevn-v0.5.2/PipeVN_Setup_0.5.2.exe" data-vi="Tải về (.exe)">Download (.exe)</a>
+          <a class="btn" href="https://github.com/brian261101/brian261101.github.io/releases/tag/pipevn-v0.5.2" target="_blank" rel="noopener" data-vi="Ghi chú phát hành">Release notes</a>
         </div>
       </article>
 
