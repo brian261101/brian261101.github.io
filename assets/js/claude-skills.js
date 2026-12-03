@@ -153,7 +153,6 @@
   /* ---------- hiển thị ---------- */
   function row(sk, meta) {
     const name = meta.name || sk.dir;
-    const desc = meta.description || '';
     const kb = sk.bytes > 1024 ? (sk.bytes / 1024).toFixed(0) + ' KB'
                                : sk.bytes + ' B';
 
@@ -174,8 +173,7 @@
                     target: '_blank', rel: 'noopener',
                     text: t('Source', 'Mã nguồn') })
         ])
-      ]),
-      desc ? el('p', { class: 'skillrow-desc', text: desc }) : el('span')
+      ])
     ]);
   }
 
