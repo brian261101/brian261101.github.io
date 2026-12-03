@@ -432,6 +432,10 @@ section { padding: 54px 0; scroll-margin-top: calc(var(--nav-h) + 10px); }
   background: var(--flame); box-shadow: 0 0 8px var(--flame);
 }
 @keyframes blink { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+.sec-head p a {
+  color: var(--flame); text-decoration: underline; text-underline-offset: 3px;
+}
+.sec-head p a:hover { color: var(--flame-2); }
 .sec-head p {
   margin-top: 7px;
   max-width: 62ch;
