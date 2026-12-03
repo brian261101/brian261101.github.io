@@ -17,6 +17,8 @@
   const REPO = 'All-of-50-Claude-Skill';
   const BRANCH = 'main';
   const DIR = 'skills/';
+  // Thư mục skill vẫn giữ trong repo nhưng không hiện trên trang.
+  const HIDE = ['ghi-bien-ban-hop'];
   // GitHub cho 60 lan goi moi gio cho mot IP. 3 phut la du thua an toan,
   // ma vua push xong khong phai cho lau moi thay.
   const TTL = 3 * 60 * 1000;
@@ -78,7 +80,7 @@
       const i = rest.indexOf('/');
       if (i < 0) continue;
       const dir = rest.slice(0, i);
-      if (dir.charAt(0) === '_' || dir.charAt(0) === '.') continue;
+      if (dir.charAt(0) === '_' || dir.charAt(0) === '.' || HIDE.includes(dir)) continue;
       (byDir[dir] = byDir[dir] || []).push(f);
     }
     // chỉ giữ thư mục thật sự có SKILL.md
