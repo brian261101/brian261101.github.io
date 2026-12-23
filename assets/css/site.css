@@ -459,7 +459,8 @@ section { padding: 54px 0; scroll-margin-top: calc(var(--nav-h) + 10px); }
 }
 
 /* ---------- project picture strip ---------- */
-.strip-nav { display: flex; gap: 6px; margin-left: auto; }
+.project + .project { margin-top: 14px; }
+.strip-nav { display: flex; gap: 6px; justify-content: flex-end; margin-bottom: 12px; }
 .strip {
   display: flex;
   gap: 14px;
