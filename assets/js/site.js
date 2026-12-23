@@ -176,6 +176,18 @@
     rv.forEach(function (el) { el.classList.add('in'); });
   }
 
+  /* ---------------- project picture strip ---------------- */
+  var strip = document.getElementById('project-strip');
+  if (strip) {
+    document.querySelectorAll('[data-strip]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var step = strip.firstElementChild.getBoundingClientRect().width + 14;
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        strip.scrollBy({ left: step * +b.getAttribute('data-strip'), behavior: calm ? 'auto' : 'smooth' });
+      });
+    });
+  }
+
   /* ---------------- year ---------------- */
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

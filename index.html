@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="assets/css/site.css?v=10">
+<link rel="stylesheet" href="assets/css/site.css?v=11">
 
 <script type="application/ld+json">
 {
@@ -145,6 +145,7 @@
     <ul class="nav-links" id="nav-links">
       <li><a href="#profile"    data-vi="Giới thiệu">Profile</a></li>
       <li><a href="#experience" data-vi="Kinh nghiệm">Experience</a></li>
+      <li><a href="#project"    data-vi="Dự án">Project</a></li>
       <li><a href="#skills"     data-vi="Kỹ năng">Skills</a></li>
       <li><a href="#stack"      data-vi="Phần mềm">Stack</a></li>
       <li><a href="#tools"      data-vi="Công cụ">Tools</a></li>
@@ -493,6 +494,71 @@
         </div>
       </article>
 
+    </div>
+  </div>
+</section>
+
+<!-- ============ project ============ -->
+<section id="project">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+        <span data-vi="Dự án">Project</span>
+      </span>
+      <div class="h2-row">
+        <h2 data-vi="Thu hồi Nitrogen">Nitrogen Recovery</h2>
+        <div class="strip-nav">
+          <button class="icon-btn" type="button" data-strip="-1" aria-label="Previous pictures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button class="icon-btn" type="button" data-strip="1" aria-label="Next pictures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <p data-vi="Ảnh render từ mô hình 3D. Màu sắc và bối cảnh chỉ mang tính minh họa.">Renders of the 3D model. Colours and surroundings are illustrative.</p>
+    </div>
+
+    <div class="strip rv" id="project-strip" tabindex="0" role="group" aria-label="Nitrogen Recovery">
+      <figure class="shot">
+        <a href="assets/img/projects/n2-recovery-1.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/projects/n2-recovery-1-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Nitrogen Recovery: Overall view, compressor side">
+        </a>
+        <figcaption data-vi="Tổng thể, phía máy nén">Overall view, compressor side</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="assets/img/projects/n2-recovery-2.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/projects/n2-recovery-2-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Nitrogen Recovery: Overall view, vaporizer side">
+        </a>
+        <figcaption data-vi="Tổng thể, phía dàn hóa hơi">Overall view, vaporizer side</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="assets/img/projects/n2-recovery-3.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/projects/n2-recovery-3-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Nitrogen Recovery: Overall view, vessel side">
+        </a>
+        <figcaption data-vi="Tổng thể, phía bồn">Overall view, vessel side</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="assets/img/projects/n2-recovery-4.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/projects/n2-recovery-4-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Nitrogen Recovery: Eye-level view">
+        </a>
+        <figcaption data-vi="Góc nhìn ngang tầm mắt">Eye-level view</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="assets/img/projects/n2-recovery-5.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/projects/n2-recovery-5-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Nitrogen Recovery: Compressor shelter">
+        </a>
+        <figcaption data-vi="Nhà che máy nén">Compressor shelter</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="assets/img/projects/n2-recovery-6.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/projects/n2-recovery-6-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Nitrogen Recovery: Ambient air vaporizers and piping">
+        </a>
+        <figcaption data-vi="Dàn hóa hơi không khí và đường ống">Ambient air vaporizers and piping</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="assets/img/projects/n2-recovery-7.jpg" target="_blank" rel="noopener">
+          <img src="assets/img/projects/n2-recovery-7-sm.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Nitrogen Recovery: Vertical vessel">
+        </a>
+        <figcaption data-vi="Bồn đứng">Vertical vessel</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -874,6 +940,6 @@
 
 <script src="assets/js/zip.js?v=8" defer></script>
 <script src="assets/js/claude-skills.js?v=10" defer></script>
-<script src="assets/js/site.js?v=8" defer></script>
+<script src="assets/js/site.js?v=9" defer></script>
 </body>
 </html>

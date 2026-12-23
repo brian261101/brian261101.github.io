@@ -159,7 +159,7 @@ svg { display: block; }
   display: block;
   /* the Vietnamese labels are longer and were wrapping onto a second line */
   white-space: nowrap;
-  padding: 7px 10px;
+  padding: 7px 7px;
   border-radius: 8px;
   font-size: 13.5px;
   font-weight: 500;
@@ -457,6 +457,30 @@ section { padding: 54px 0; scroll-margin-top: calc(var(--nav-h) + 10px); }
   box-shadow: var(--shadow);
 }
 
+/* ---------- project picture strip ---------- */
+.strip-nav { display: flex; gap: 6px; margin-left: auto; }
+.strip {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+.shot { flex: 0 0 min(460px, 84%); scroll-snap-align: start; }
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  transition: border-color .2s;
+}
+.shot a:hover img { border-color: var(--flame); }
+.shot figcaption { margin-top: 8px; font-size: 13.5px; color: var(--fg-2); }
+
 /* ---------- experience timeline ---------- */
 .tl { position: relative; padding-left: 30px; }
 .tl::before {
@@ -722,8 +746,8 @@ footer {
   .stats { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Nav tieng Viet co 8 muc can ~1019px; duoi nguong nay chuyen sang menu mobile. */
-@media (max-width: 1070px) {
+/* Nav tieng Viet co 9 muc can ~1018px + le + thanh cuon; duoi nguong nay chuyen sang menu mobile. */
+@media (max-width: 1080px) {
   .nav-links {
     position: fixed;
     inset: var(--nav-h) 0 auto 0;
