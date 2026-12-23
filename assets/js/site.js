@@ -19,7 +19,8 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', t === 'light' ? '#f6f7fa' : '#0a0f1c');
     document.querySelectorAll('[data-theme-icon]').forEach(function (el) {
-      el.hidden = el.getAttribute('data-theme-icon') !== t;
+      // SVG elements have no .hidden property, so set the attribute itself
+      el.toggleAttribute('hidden', el.getAttribute('data-theme-icon') !== t);
     });
   }
 

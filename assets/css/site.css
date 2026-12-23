@@ -196,6 +196,7 @@ svg { display: block; }
   transform: translateY(-1px);
 }
 .icon-btn svg { width: 15px; height: 15px; }
+.icon-btn svg[hidden] { display: none; }
 
 .lang-btn {
   /* .icon-btn is a grid, which would stack EN / . / VI vertically */
@@ -768,6 +769,13 @@ footer {
   .tl { padding-left: 24px; }
   .job::before { left: -23px; width: 13px; height: 13px; }
   .job .when { margin-left: 0; width: 100%; }
+}
+
+/* phones: the full brand pushed the menu button past the screen edge */
+@media (max-width: 480px) {
+  .brand .dim { display: none; }
+  .nav .wrap { gap: 8px; }
+  .nav-tools { margin-left: auto; padding-left: 0; border-left: 0; }
 }
 
 @media (max-width: 400px) {
