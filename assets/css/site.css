@@ -899,16 +899,18 @@ footer {
 .skills-hint { font-size: 12px; color: var(--fg-3); }
 
 /* ---------- 3D model in a project ---------- */
-.v3d { margin-bottom: 14px; }
-.v3d.on .v3d-open { display: none; }
-.v3d-open small { font-weight: 400; color: var(--fg-2); }
 .v3d-stage { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg-2); }
 .v3d-stage[hidden], .v3d-msg[hidden] { display: none; }
-.v3d-view { position: relative; height: min(62vh, 600px); min-height: 280px; background: #c9d9e8; }
+.v3d-view { position: relative; height: min(58vh, 470px); min-height: 280px; background: #c9d9e8; }
 .v3d-view canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
 .v3d-view canvas:active { cursor: grabbing; }
 .v3d-view canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--flame); }
 .v3d-msg { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 20px; text-align: center; font-size: 14px; color: #1b2740; pointer-events: none; }
+.v3d-tag { position: absolute; left: 10px; top: 10px; padding: 3px 9px; border-radius: 6px; background: rgba(10, 15, 28, .78); color: #fff; font-size: 12px; font-weight: 600; pointer-events: none; }
+.v3d-tag.dwg { top: calc(50% + 10px); }
+.v3d-view.cols .v3d-tag.dwg { top: 10px; left: calc(50% + 10px); }
+.v3d-view::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line-2); pointer-events: none; }
+.v3d-view.cols::after { left: 50%; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
 .v3d-tools { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
 .v3d-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--fg-2); }
 .v3d-bar label { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; cursor: pointer; }
@@ -918,4 +920,4 @@ footer {
 .v3d-stage.full { position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; color: inherit; }
 .v3d-stage.full .v3d-view { flex: 1; height: auto; min-height: 0; }
 .v3d-lock { overflow: hidden; }
-@media (max-width: 640px) { .v3d-view { height: 340px; } }
+@media (max-width: 640px) { .v3d-view { height: 500px; } }
