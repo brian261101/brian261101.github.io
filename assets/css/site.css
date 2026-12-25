@@ -458,30 +458,8 @@ section { padding: 54px 0; scroll-margin-top: calc(var(--nav-h) + 10px); }
   box-shadow: var(--shadow);
 }
 
-/* ---------- project picture strip ---------- */
+/* ---------- projects ---------- */
 .project + .project { margin-top: 14px; }
-.strip-nav { display: flex; gap: 6px; justify-content: flex-end; margin-bottom: 12px; }
-.strip {
-  display: flex;
-  gap: 14px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  overscroll-behavior-x: contain;
-  padding-bottom: 12px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-2) transparent;
-}
-.shot { flex: 0 0 min(460px, 84%); scroll-snap-align: start; }
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  transition: border-color .2s;
-}
-.shot a:hover img { border-color: var(--flame); }
-.shot figcaption { margin-top: 8px; font-size: 13.5px; color: var(--fg-2); }
 
 /* ---------- experience timeline ---------- */
 .tl { position: relative; padding-left: 30px; }
