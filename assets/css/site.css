@@ -921,3 +921,26 @@ footer {
 .v3d-stage.full .v3d-view { flex: 1; height: auto; min-height: 0; }
 .v3d-lock { overflow: hidden; }
 @media (max-width: 640px) { .v3d-view { height: 500px; } }
+
+/* ---------- background music ---------- */
+.music-btn {
+  position: fixed;
+  left: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+}
+.music-btn[hidden] { display: none; }
+.music-btn .wave, .music-btn.on .cross { display: none; }
+.music-btn.on .wave { display: inline; }
+.music-btn.on { color: var(--flame); }
+.music-frame {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 200px;
+  height: 200px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -3;
+}
+@media print { .music-btn, .music-frame { display: none; } }
