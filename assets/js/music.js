@@ -1,111 +1,68 @@
-/* Background music: one YouTube track, looped, played by YouTube's own player.
+/* Background music: one MP3 from this site, looped.
    Browsers block sound until the visitor touches the page, so the music starts
    at once where allowed, otherwise at the first click, tap or key press.
-   YouTube may put an ad first. It reports no "playing" state then, so the small
-   player is shown until the ad ends: visitors can see it and skip it.
-   The button remembers "off" in localStorage; when off, YouTube is not loaded. */
+   The button remembers "off" in localStorage; when off, the MP3 is not loaded. */
 (function () {
   'use strict';
 
-  var VIDEO = 'yDIPLn0shUA';   // Touliver - All These Years of "Bâng Khuâng"
-  var VOLUME = 35;             // 0-100
+  var SRC = 'assets/audio/kulishov-funny-cartoon.mp3';
+  var VOLUME = 0.35;           // 0-1
+  var BASS_DB = 4;             // small lift below 120 Hz: bass fades first at low volume
   var KEY = 'psat-music';
   var GESTURES = ['pointerup', 'touchend', 'click', 'keydown'];
 
   var btn = document.getElementById('music-btn');
   if (!btn) return;
 
-  var frameBox = document.querySelector('.music-frame');
-  var player = null, ready = false, loading = false, playing = false;
-  var touched = false;         // the visitor has clicked, so sound is allowed
-  var adTimer = 0;
+  var audio = null, ctx = null;
   var wanted = true;
   try { wanted = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* ignore */ }
 
-  function isOn() { return wanted && (playing || touched); }
+  function isOn() {
+    return !!audio && !audio.paused && (!ctx || ctx.state === 'running');
+  }
 
   function render() {
     var vi = document.documentElement.lang === 'vi';
-    var text = isOn() ? (vi ? 'Tắt nhạc' : 'Mute music') : (vi ? 'Bật nhạc' : 'Play music');
-    btn.classList.toggle('on', isOn());
+    var on = isOn();
+    var text = on ? (vi ? 'Tắt nhạc' : 'Mute music') : (vi ? 'Bật nhạc' : 'Play music');
+    btn.classList.toggle('on', on);
     btn.setAttribute('aria-label', text);
-    btn.title = text + ' · Touliver – All These Years of “Bâng Khuâng”';
+    btn.title = text;
+    if (on) listen(false);
+  }
+
+  function build() {
+    audio = new Audio();
+    audio.preload = 'metadata';
+    audio.loop = true;
+    audio.src = SRC;
+    ['playing', 'pause'].forEach(function (n) { audio.addEventListener(n, render); });
+    audio.addEventListener('error', function () { listen(false); btn.hidden = true; });
+
+    // a gain node, because iPhones ignore audio.volume
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { audio.volume = VOLUME; return; }
+    ctx = new AC();
+    var bass = ctx.createBiquadFilter(), gain = ctx.createGain();
+    bass.type = 'lowshelf'; bass.frequency.value = 120; bass.gain.value = BASS_DB;
+    gain.gain.value = VOLUME;
+    ctx.createMediaElementSource(audio).connect(bass);
+    bass.connect(gain); gain.connect(ctx.destination);
+    ctx.onstatechange = render;
   }
 
   function start() {
     if (!wanted) return;
-    if (ready) {
-      player.setVolume(VOLUME); player.unMute(); player.playVideo();
-      if (touched) watchAd();
-    } else load();
-  }
-
-  function showFrame(on) {
-    frameBox.classList.toggle('show', on);
-    if (on) frameBox.removeAttribute('aria-hidden'); else frameBox.setAttribute('aria-hidden', 'true');
-  }
-
-  function watchAd() {
-    clearTimeout(adTimer);
-    adTimer = setTimeout(function () {
-      if (wanted && !playing && player.getPlayerState() === YT.PlayerState.UNSTARTED) showFrame(true);
-    }, 1200);
-  }
-
-  function silence() {
-    listen(false);
-    clearTimeout(adTimer);
-    showFrame(false);
-    if (ready) { player.mute(); player.pauseVideo(); }
-  }
-
-  function load() {
-    if (loading) return;
-    loading = true;
-    window.onYouTubeIframeAPIReady = function () {
-      player = new YT.Player('music-player', {
-        width: 200, height: 200, videoId: VIDEO,
-        host: 'https://www.youtube-nocookie.com',
-        playerVars: { loop: 1, playlist: VIDEO, controls: 0, disablekb: 1, playsinline: 1, rel: 0 },
-        events: {
-          onReady: function () {
-            ready = true;
-            var frame = player.getIframe();
-            frame.tabIndex = -1;
-            frame.title = 'Background music';
-            start();
-          },
-          onStateChange: function (e) {
-            if (e.data === YT.PlayerState.PLAYING) {
-              if (!wanted) { player.pauseVideo(); return; }
-              playing = true;
-              clearTimeout(adTimer);
-              showFrame(false);
-              listen(false);
-            } else if (e.data === YT.PlayerState.ENDED) {
-              start();                       // in case the playlist loop does not fire
-            } else if (e.data !== YT.PlayerState.BUFFERING) {
-              playing = false;
-              if (wanted && touched) watchAd();
-            }
-            render();
-          },
-          onError: function () { playing = false; listen(false); showFrame(false); btn.hidden = true; }
-        }
-      });
-    };
-    var s = document.createElement('script');
-    s.src = 'https://www.youtube.com/iframe_api';
-    s.onerror = function () { loading = false; };
-    document.head.appendChild(s);
+    if (!audio) build();
+    if (ctx && ctx.state !== 'running') ctx.resume();
+    var p = audio.play();
+    if (p) p.then(render, render);           // refused before the first touch: wait for it
   }
 
   function onGesture(e) {
     if (e.target && e.target.closest && e.target.closest('#music-btn')) return;  // the button decides itself
-    if (touched && ready) return;            // already asked; an ad may be running
-    touched = true;
     start();
-    render();
   }
 
   function listen(on) {
@@ -116,10 +73,14 @@
 
   btn.addEventListener('click', function () {
     wanted = !isOn();
-    touched = true;
     try { localStorage.setItem(KEY, wanted ? 'on' : 'off'); } catch (e) { /* ignore */ }
-    if (wanted) start(); else silence();
-    render();
+    if (wanted) start();
+    else { listen(false); audio.pause(); }
+  });
+
+  // phones stop the sound when the tab goes to the background
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && wanted && audio && !isOn()) { listen(true); start(); }
   });
 
   document.addEventListener('psat:lang', render);
@@ -128,7 +89,7 @@
 
   if (wanted) {
     listen(true);
-    if (document.readyState === 'complete') load();
-    else window.addEventListener('load', load);
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start);
   }
 })();

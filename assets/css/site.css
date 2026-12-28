@@ -933,24 +933,4 @@ footer {
 .music-btn .wave, .music-btn.on .cross { display: none; }
 .music-btn.on .wave { display: inline; }
 .music-btn.on { color: var(--flame); }
-.music-frame {
-  position: fixed;
-  left: 0;
-  bottom: 0;
-  width: 200px;
-  height: 200px;
-  opacity: 0;
-  pointer-events: none;
-  z-index: -3;
-}
-.music-frame.show {              /* only while YouTube plays an ad */
-  left: 14px;
-  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
-  border: 1px solid var(--line-2);
-  border-radius: 10px;
-  overflow: hidden;
-  opacity: 1;
-  pointer-events: auto;
-  z-index: 50;
-}
-@media print { .music-btn, .music-frame { display: none; } }
+@media print { .music-btn { display: none; } }
