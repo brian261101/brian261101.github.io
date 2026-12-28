@@ -1,6 +1,8 @@
 /* Background music: one YouTube track, looped, played by YouTube's own player.
    Browsers block sound until the visitor touches the page, so the music starts
    at once where allowed, otherwise at the first click, tap or key press.
+   YouTube may put an ad first. It reports no "playing" state then, so the small
+   player is shown until the ad ends: visitors can see it and skip it.
    The button remembers "off" in localStorage; when off, YouTube is not loaded. */
 (function () {
   'use strict';
@@ -13,22 +15,48 @@
   var btn = document.getElementById('music-btn');
   if (!btn) return;
 
+  var frameBox = document.querySelector('.music-frame');
   var player = null, ready = false, loading = false, playing = false;
+  var touched = false;         // the visitor has clicked, so sound is allowed
+  var adTimer = 0;
   var wanted = true;
   try { wanted = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* ignore */ }
 
+  function isOn() { return wanted && (playing || touched); }
+
   function render() {
     var vi = document.documentElement.lang === 'vi';
-    var text = playing ? (vi ? 'Tắt nhạc' : 'Mute music') : (vi ? 'Bật nhạc' : 'Play music');
-    btn.classList.toggle('on', playing);
+    var text = isOn() ? (vi ? 'Tắt nhạc' : 'Mute music') : (vi ? 'Bật nhạc' : 'Play music');
+    btn.classList.toggle('on', isOn());
     btn.setAttribute('aria-label', text);
     btn.title = text + ' · Touliver – All These Years of “Bâng Khuâng”';
   }
 
   function start() {
     if (!wanted) return;
-    if (ready) { player.setVolume(VOLUME); player.unMute(); player.playVideo(); }
-    else load();
+    if (ready) {
+      player.setVolume(VOLUME); player.unMute(); player.playVideo();
+      if (touched) watchAd();
+    } else load();
+  }
+
+  function showFrame(on) {
+    frameBox.classList.toggle('show', on);
+    if (on) frameBox.removeAttribute('aria-hidden'); else frameBox.setAttribute('aria-hidden', 'true');
+  }
+
+  function watchAd() {
+    clearTimeout(adTimer);
+    adTimer = setTimeout(function () {
+      if (wanted && !playing && player.getPlayerState() === YT.PlayerState.UNSTARTED) showFrame(true);
+    }, 1200);
+  }
+
+  function silence() {
+    listen(false);
+    clearTimeout(adTimer);
+    showFrame(false);
+    if (ready) { player.mute(); player.pauseVideo(); }
   }
 
   function load() {
@@ -51,15 +79,18 @@
             if (e.data === YT.PlayerState.PLAYING) {
               if (!wanted) { player.pauseVideo(); return; }
               playing = true;
+              clearTimeout(adTimer);
+              showFrame(false);
               listen(false);
             } else if (e.data === YT.PlayerState.ENDED) {
               start();                       // in case the playlist loop does not fire
             } else if (e.data !== YT.PlayerState.BUFFERING) {
               playing = false;
+              if (wanted && touched) watchAd();
             }
             render();
           },
-          onError: function () { playing = false; listen(false); btn.hidden = true; }
+          onError: function () { playing = false; listen(false); showFrame(false); btn.hidden = true; }
         }
       });
     };
@@ -71,7 +102,10 @@
 
   function onGesture(e) {
     if (e.target && e.target.closest && e.target.closest('#music-btn')) return;  // the button decides itself
+    if (touched && ready) return;            // already asked; an ad may be running
+    touched = true;
     start();
+    render();
   }
 
   function listen(on) {
@@ -81,10 +115,11 @@
   }
 
   btn.addEventListener('click', function () {
-    wanted = !playing;
+    wanted = !isOn();
+    touched = true;
     try { localStorage.setItem(KEY, wanted ? 'on' : 'off'); } catch (e) { /* ignore */ }
-    if (wanted) start();
-    else { listen(false); player.pauseVideo(); }
+    if (wanted) start(); else silence();
+    render();
   });
 
   document.addEventListener('psat:lang', render);

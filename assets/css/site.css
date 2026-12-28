@@ -943,4 +943,14 @@ footer {
   pointer-events: none;
   z-index: -3;
 }
+.music-frame.show {              /* only while YouTube plays an ad */
+  left: 14px;
+  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  overflow: hidden;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 50;
+}
 @media print { .music-btn, .music-frame { display: none; } }
